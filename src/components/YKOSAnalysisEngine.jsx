@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Search, Shield, Cpu, Terminal, RefreshCw, Layers } from 'lucide-react';
+import { HATTIC_LEXICON, HATTIC_RECORD_COUNT } from '../data/hatticLexicon';
 const ANCIENT_LANGUAGE_GROUPS = [
   { label: "Anadolu ve Ege", options: [
     { value: "HATTİCE", label: "Hattice — Anadolu" },
@@ -66,6 +67,15 @@ export default function YKOSAnalysisEngine() {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [result, setResult] = useState(null);
 
+  const normalizeSearch = (value) => value
+    .toLocaleUpperCase("tr")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/Ḫ/g, "H")
+    .replace(/Š/g, "S")
+    .replace(/Ū/g, "U")
+    .replace(/[^A-ZÇĞİÖŞÜ*?()]/g, "");
+
   const database = {
     'LİKÇE': {
       'ERİN': { root: 'ER', meaning: 'Er / Eren / Yiğit', shell: '-İN (Büküm eki temizlendi)', resonance: '%98.5 Ön-Türkçe Kök Rezonansı' },
@@ -76,9 +86,7 @@ export default function YKOSAnalysisEngine() {
       'KAMANZA': { root: 'KAM / ŞAMAN', meaning: 'Bilgi ve İnanç Tözü', shell: '-ANZA (Hitit/Palaic ek temizlendi)', resonance: '%99.1 Kök-Hece Matematiği' },
       'WURAS': { root: 'ULA / BÜYÜK', meaning: 'Coğrafi / İlahi Büyüklük', shell: '-AS (Kabuk soyuldu)', resonance: '%95.4 Fonetik Rezonans' }
     },
-    'HATTİCE': {
-      'SUWASH': { root: 'SU / KAYNAK', meaning: 'En Eski Yerli Töz', shell: '-ASH (Hattice büküm arındırıldı)', resonance: '%99.8 Pleistosen Sığınak Kökü' }
-    }
+    'HATTİCE': HATTIC_LEXICON
   };
 
   const handleAnalyze = (e) => {
@@ -91,7 +99,7 @@ export default function YKOSAnalysisEngine() {
     setTimeout(() => {
       const upperWord = inputWord.toLocaleUpperCase("tr").trim();
       const layerData = database[selectedLayer];
-      const localEntry = layerData?.[upperWord];
+      const localEntry = layerData?.[normalizeSearch(upperWord)] || layerData?.[upperWord];
 
       if (localEntry) {
         setResult({ ...localEntry, isLocalExample: true });
@@ -147,6 +155,9 @@ export default function YKOSAnalysisEngine() {
               </optgroup>
             ))}
           </select>
+          {selectedLayer === 'HATTİCE' && (
+            <p className="mt-2 text-[10px] text-[#D4AF37]/60">{HATTIC_RECORD_COUNT} kaynaklı temel sözvarlığı kaydı yüklü</p>
+          )}
         </div>
 
         <div className="lg:col-span-2 bg-[#111111] border border-[#D4AF37]/30 p-4 rounded-lg flex flex-col justify-between">
@@ -197,9 +208,31 @@ export default function YKOSAnalysisEngine() {
             <div className="flex items-center justify-between border-b border-[#D4AF37]/20 pb-2">
               <span className="text-xs uppercase text-[#D4AF37]/60">ANALİZ SONUCU & TÖZ EŞLEŞMESİ</span>
               <span className="text-xs text-[#FFD700] font-bold bg-[#D4AF37]/10 px-2.5 py-0.5 rounded border border-[#D4AF37]/30">
-                {result.resonance}
+                {result.resonance || result.evidenceStatus}
               </span>
             </div>
+            {result.term ? (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+                <div className="bg-black/60 p-3 border border-[#D4AF37]/20 rounded">
+                  <span className="block text-[10px] text-[#D4AF37]/50 uppercase">Belgeli Biçim</span>
+                  <span className="text-lg font-bold text-[#FFD700]">{result.term}</span>
+                  {result.variants?.length > 0 && <span className="block text-xs text-white/70">Varyant: {result.variants.join(', ')}</span>}
+                </div>
+                <div className="bg-black/60 p-3 border border-[#D4AF37]/20 rounded">
+                  <span className="block text-[10px] text-[#D4AF37]/50 uppercase">Belgeli Anlam</span>
+                  <span className="text-base font-semibold text-white">{result.meaning}</span>
+                  <span className="block text-xs text-[#D4AF37]/70">Güven: {result.confidence === 'reviewed' ? 'kaynaklarda kabul gören' : 'ihtiyatlı / tartışmalı'}</span>
+                </div>
+                <div className="bg-black/60 p-3 border border-[#D4AF37]/20 rounded">
+                  <span className="block text-[10px] text-[#D4AF37]/50 uppercase">YKOS Durumu</span>
+                  <span className="text-xs text-[#D4AF37]/90">{result.ykosStatus}</span>
+                </div>
+                <div className="md:col-span-3 bg-black/60 p-3 border border-[#D4AF37]/20 rounded text-xs text-white/75">
+                  <strong className="text-[#D4AF37]">Kaynak:</strong> {result.source.short} · {result.source.chronology} · {result.source.geography}
+                  <span className="block mt-1 text-white/55">{result.source.note}</span>
+                </div>
+              </div>
+            ) : (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
               <div className="bg-black/60 p-3 border border-[#D4AF37]/20 rounded">
                 <span className="block text-[10px] text-[#D4AF37]/50 uppercase">Arındırılmış Kök-Hece</span>
@@ -214,6 +247,7 @@ export default function YKOSAnalysisEngine() {
                 <span className="text-xs text-[#D4AF37]/90">{result.shell}</span>
               </div>
             </div>
+            )}
           </div>
           )
         ) : (
