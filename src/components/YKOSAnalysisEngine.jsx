@@ -3,6 +3,7 @@ import { Search, Shield, Cpu, Terminal, RefreshCw, Layers } from 'lucide-react';
 import { HATTIC_LEXICON, HATTIC_RECORD_COUNT } from '../data/hatticLexicon';
 import { HITTITE_LEXICON, HITTITE_RECORD_COUNT } from '../data/hittiteLexicon';
 import { LUWIAN_LEXICON, LUWIAN_RECORD_COUNT } from '../data/luwianLexicon';
+import { LYCIAN_LEXICON, LYCIAN_RECORD_COUNT } from '../data/lycianLexicon';
 const ANCIENT_LANGUAGE_GROUPS = [
   { label: "Anadolu ve Ege", options: [
     { value: "HATTİCE", label: "Hattice — Anadolu" },
@@ -76,16 +77,13 @@ export default function YKOSAnalysisEngine() {
     .replace(/Ḫ/g, "H")
     .replace(/Š/g, "S")
     .replace(/Ū/g, "U")
+    .replace(/Χ/g, "X")
     .replace(/[^A-ZÇĞİÖŞÜ*?()]/g, "");
 
   const database = {
     'HITITCE': HITTITE_LEXICON,
     'LUWICE': LUWIAN_LEXICON,
-    'LİKÇE': {
-      'ERİN': { root: 'ER', meaning: 'Er / Eren / Yiğit', shell: '-İN (Büküm eki temizlendi)', resonance: '%98.5 Ön-Türkçe Kök Rezonansı' },
-      'XUDAZ': { root: 'KUT / XUDA', meaning: 'İlahi Güç / Mukaddes', shell: '-AZ (Hellenik/Likyalı kabuk soyuldu)', resonance: '%96.0 Altai-Anadolu Rezonansı' },
-      'PRLAS': { root: 'PUR / PARLAK', meaning: 'Ateş / Işık tözü', shell: '-AS (Yunan büküm eki arındırıldı)', resonance: '%97.2 Arkaik Ses Uyumu' }
-    },
+    'LİKÇE': LYCIAN_LEXICON,
     'PALACA': {
       'KAMANZA': { root: 'KAM / ŞAMAN', meaning: 'Bilgi ve İnanç Tözü', shell: '-ANZA (Hitit/Palaic ek temizlendi)', resonance: '%99.1 Kök-Hece Matematiği' },
       'WURAS': { root: 'ULA / BÜYÜK', meaning: 'Coğrafi / İlahi Büyüklük', shell: '-AS (Kabuk soyuldu)', resonance: '%95.4 Fonetik Rezonans' }
@@ -167,6 +165,9 @@ export default function YKOSAnalysisEngine() {
           )}
           {selectedLayer === 'LUWICE' && (
             <p className="mt-2 text-[10px] text-[#D4AF37]/60">{LUWIAN_RECORD_COUNT} kaynaklı çivi yazılı Luvice kaydı yüklü</p>
+          )}
+          {selectedLayer === 'LİKÇE' && (
+            <p className="mt-2 text-[10px] text-[#D4AF37]/60">{LYCIAN_RECORD_COUNT} kaynaklı Likçe A kaydı yüklü</p>
           )}
         </div>
 
