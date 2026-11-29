@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Search, Shield, Cpu, Terminal, RefreshCw, Layers } from 'lucide-react';
 import { HATTIC_LEXICON, HATTIC_RECORD_COUNT } from '../data/hatticLexicon';
+import { HITTITE_LEXICON, HITTITE_RECORD_COUNT } from '../data/hittiteLexicon';
 const ANCIENT_LANGUAGE_GROUPS = [
   { label: "Anadolu ve Ege", options: [
     { value: "HATTİCE", label: "Hattice — Anadolu" },
@@ -77,6 +78,7 @@ export default function YKOSAnalysisEngine() {
     .replace(/[^A-ZÇĞİÖŞÜ*?()]/g, "");
 
   const database = {
+    'HITITCE': HITTITE_LEXICON,
     'LİKÇE': {
       'ERİN': { root: 'ER', meaning: 'Er / Eren / Yiğit', shell: '-İN (Büküm eki temizlendi)', resonance: '%98.5 Ön-Türkçe Kök Rezonansı' },
       'XUDAZ': { root: 'KUT / XUDA', meaning: 'İlahi Güç / Mukaddes', shell: '-AZ (Hellenik/Likyalı kabuk soyuldu)', resonance: '%96.0 Altai-Anadolu Rezonansı' },
@@ -157,6 +159,9 @@ export default function YKOSAnalysisEngine() {
           </select>
           {selectedLayer === 'HATTİCE' && (
             <p className="mt-2 text-[10px] text-[#D4AF37]/60">{HATTIC_RECORD_COUNT} kaynaklı temel sözvarlığı kaydı yüklü</p>
+          )}
+          {selectedLayer === 'HITITCE' && (
+            <p className="mt-2 text-[10px] text-[#D4AF37]/60">{HITTITE_RECORD_COUNT} kaynaklı çekirdek sözvarlığı kaydı yüklü</p>
           )}
         </div>
 
