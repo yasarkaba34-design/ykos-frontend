@@ -90,40 +90,21 @@ const EK_ENVANTERI = [
 
 function hecelereAyir(kelime) {
   const temiz = (kelime || "").trim().toLocaleLowerCase("tr").normalize("NFC");
-  if (!temiz) return [];
-  const sesliler = "aeıioöuü";
-  const heceler = [];
-  let mevcut = "";
+  if (!/^[a-zçğıöşüâîû]+$/.test(temiz)) return [];
 
-  for (let i = 0; i < temiz.length; i++) {
-    mevcut += temiz[i];
-    if (sesliler.includes(temiz[i])) {
-      const sonraki = temiz[i + 1];
-      const ikiSonraki = temiz[i + 2];
-      if (!sonraki) {
-        heceler.push(mevcut);
-        mevcut = "";
-      } else if (sesliler.includes(sonraki)) {
-        heceler.push(mevcut);
-        mevcut = "";
-      } else if (ikiSonraki && sesliler.includes(ikiSonraki)) {
-        heceler.push(mevcut);
-        mevcut = "";
-      } else if (ikiSonraki && !sesliler.includes(ikiSonraki)) {
-        mevcut += sonraki;
-        i += 1;
-        heceler.push(mevcut);
-        mevcut = "";
-      }
-    }
+  const unluKonumlari = [...temiz.matchAll(/[aeıioöuüâîû]/g)].map((eslesme) => eslesme.index);
+  if (!unluKonumlari.length) return [];
+
+  const heceler = [];
+  let baslangic = 0;
+  for (let i = 1; i < unluKonumlari.length; i++) {
+    const sonrakiUnlu = unluKonumlari[i];
+    // İki ünlü arasında ünsüz varsa son ünsüz sonraki heceye geçer.
+    const sinir = Math.max(unluKonumlari[i - 1] + 1, sonrakiUnlu - 1);
+    heceler.push(temiz.slice(baslangic, sinir));
+    baslangic = sinir;
   }
-  if (mevcut) {
-    if (heceler.length > 0) {
-      heceler[heceler.length - 1] += mevcut;
-    } else {
-      heceler.push(mevcut);
-    }
-  }
+  heceler.push(temiz.slice(baslangic));
   return heceler;
 }
 
