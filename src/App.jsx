@@ -6,6 +6,7 @@ import { isAdminUser } from "./data/adminAccess";
 import {
   BrowserRouter as Router,
   Routes,
+  Link,
   Route,
   useNavigate,
   useParams,
@@ -29,6 +30,7 @@ import OpenData from "./pages/AcikVeriPortali";
 import Archive from "./pages/Archive";
 import VideoArchive from "./pages/VideoArchive";
 import YKOSAnalysisEngine from "./components/YKOSAnalysisEngine";
+import YKOSKokHeceMotoru from "./components/YKOSKokHeceMotoru";
 import ProtoRoots3DMatrix from "./pages/ProtoRoots3DMatrix";
 import RootTestPage from "./pages/RootTestPage";
 
@@ -175,6 +177,17 @@ function App() {
         <Route path="/test" element={<RootTestPage />} />
         <Route path="/matrix-3d" element={<ProtoRoots3DMatrix onGoHome={() => window.location.assign("/")} />} />
         <Route
+          path="/kok-hece-motoru"
+          element={
+            <main>
+              <div style={{ padding: "12px" }}>
+                <Link to="/analiz" style={{ color: "#f5d061" }}>Analiz sayfasına dön</Link>
+              </div>
+              <YKOSKokHeceMotoru />
+            </main>
+          }
+        />
+        <Route
           path="/analiz"
           element={
             <div>
@@ -206,6 +219,9 @@ function App() {
                 >
                   {window.location.hostname.toLowerCase().includes("tuditam") ? "⬅ TÜDİTAM’a Dön" : "⬅ Ana Sayfaya Dön"}
                 </button>
+              </div>
+              <div style={{ padding: "12px" }}>
+                <Link to="/kok-hece-motoru" style={{ color: "#f5d061" }}>Kök Hece ve Türev Motoru</Link>
               </div>
               <YKOSAnalysisEngine />
             </div>
