@@ -1,11 +1,15 @@
 import React, { useState } from 'react';
 import { Search, Shield, Cpu, Terminal, RefreshCw, Layers } from 'lucide-react';
+import { HATTIC_LEXICON, HATTIC_RECORD_COUNT, normalizeHattic } from '../data/hatticLexicon';
+import { HITTITE_LEXICON, HITTITE_RECORD_COUNT, normalizeHittite } from '../data/hittiteLexicon';
+import { LUWIAN_LEXICON, LUWIAN_RECORD_COUNT, normalizeLuwian } from '../data/luwianLexicon';
+import { LYCIAN_LEXICON, LYCIAN_RECORD_COUNT, normalizeLycian } from '../data/lycianLexicon';
 const ANCIENT_LANGUAGE_GROUPS = [
   { label: "Anadolu ve Ege", options: [
     { value: "HATTİCE", label: "Hattice — Anadolu" },
     { value: "HITITCE", label: "Hititçe — Anadolu" },
-    { value: "LUWICE", label: "Luvice — Anadolu" },
-    { value: "LİKÇE", label: "Likçe — Anadolu" },
+    { value: "LUWICE", label: "Çivi Yazılı Luvice — Anadolu" },
+    { value: "LİKÇE", label: "Likçe A — Anadolu" },
     { value: "LIDCE", label: "Lidce — Anadolu" },
     { value: "PALACA", label: "Palaca — Anadolu" },
     { value: "KARCA", label: "Karca — Anadolu" },
@@ -66,24 +70,27 @@ export default function YKOSAnalysisEngine() {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [result, setResult] = useState(null);
 
+  const normalizers = {
+    HATTİCE: normalizeHattic,
+    HITITCE: normalizeHittite,
+    LUWICE: normalizeLuwian,
+    LİKÇE: normalizeLycian,
+  };
+
   const database = {
-    'LİKÇE': {
-      'ERİN': { root: 'ER', meaning: 'Er / Eren / Yiğit', shell: '-İN (Büküm eki temizlendi)', resonance: '%98.5 Ön-Türkçe Kök Rezonansı' },
-      'XUDAZ': { root: 'KUT / XUDA', meaning: 'İlahi Güç / Mukaddes', shell: '-AZ (Hellenik/Likyalı kabuk soyuldu)', resonance: '%96.0 Altai-Anadolu Rezonansı' },
-      'PRLAS': { root: 'PUR / PARLAK', meaning: 'Ateş / Işık tözü', shell: '-AS (Yunan büküm eki arındırıldı)', resonance: '%97.2 Arkaik Ses Uyumu' }
-    },
+    'HITITCE': HITTITE_LEXICON,
+    'LUWICE': LUWIAN_LEXICON,
+    'LİKÇE': LYCIAN_LEXICON,
     'PALACA': {
       'KAMANZA': { root: 'KAM / ŞAMAN', meaning: 'Bilgi ve İnanç Tözü', shell: '-ANZA (Hitit/Palaic ek temizlendi)', resonance: '%99.1 Kök-Hece Matematiği' },
       'WURAS': { root: 'ULA / BÜYÜK', meaning: 'Coğrafi / İlahi Büyüklük', shell: '-AS (Kabuk soyuldu)', resonance: '%95.4 Fonetik Rezonans' }
     },
-    'HATTİCE': {
-      'SUWASH': { root: 'SU / KAYNAK', meaning: 'En Eski Yerli Töz', shell: '-ASH (Hattice büküm arındırıldı)', resonance: '%99.8 Pleistosen Sığınak Kökü' }
-    }
+    'HATTİCE': HATTIC_LEXICON
   };
 
   const handleAnalyze = (e) => {
     e.preventDefault();
-    if (!inputWord) return;
+    if (!inputWord.trim()) return;
 
     setIsAnalyzing(true);
     setResult(null);
@@ -91,10 +98,11 @@ export default function YKOSAnalysisEngine() {
     setTimeout(() => {
       const upperWord = inputWord.toLocaleUpperCase("tr").trim();
       const layerData = database[selectedLayer];
-      const localEntry = layerData?.[upperWord];
+      const key = normalizers[selectedLayer]?.(upperWord) ?? upperWord;
+      const localEntry = layerData && Object.hasOwn(layerData, key) ? layerData[key] : null;
 
       if (localEntry) {
-        setResult({ ...localEntry, isLocalExample: true });
+        setResult({ ...localEntry, query: inputWord.trim() });
       } else {
         const layerName = ANCIENT_LANGUAGE_LABELS[selectedLayer] || selectedLayer;
         setResult({
@@ -147,13 +155,25 @@ export default function YKOSAnalysisEngine() {
               </optgroup>
             ))}
           </select>
+          {selectedLayer === 'HATTİCE' && (
+            <p className="mt-2 text-[10px] text-[#D4AF37]/60">{HATTIC_RECORD_COUNT} kaynaklı temel sözvarlığı kaydı yüklü</p>
+          )}
+          {selectedLayer === 'HITITCE' && (
+            <p className="mt-2 text-[10px] text-[#D4AF37]/60">{HITTITE_RECORD_COUNT} kaynaklı çekirdek sözvarlığı kaydı yüklü</p>
+          )}
+          {selectedLayer === 'LUWICE' && (
+            <p className="mt-2 text-[10px] text-[#D4AF37]/60">{LUWIAN_RECORD_COUNT} kaynaklı çivi yazılı Luvice kaydı yüklü</p>
+          )}
+          {selectedLayer === 'LİKÇE' && (
+            <p className="mt-2 text-[10px] text-[#D4AF37]/60">{LYCIAN_RECORD_COUNT} kaynaklı Likçe A kaydı yüklü</p>
+          )}
         </div>
 
         <div className="lg:col-span-2 bg-[#111111] border border-[#D4AF37]/30 p-4 rounded-lg flex flex-col justify-between">
           <form onSubmit={handleAnalyze} className="space-y-4">
             <label className="block text-xs uppercase tracking-widest text-[#D4AF37]/80 flex items-center space-x-2">
               <Terminal className="w-4 h-4" />
-              <span>İncelenecek Antik Kelime / Terim (Örn: ERİN, XUDAZ)</span>
+              <span>İncelenecek Antik Kelime / Terim</span>
             </label>
             <div className="flex space-x-2">
               <input 
@@ -161,7 +181,7 @@ export default function YKOSAnalysisEngine() {
                 size={21} 
                 value={inputWord}
                 onChange={(e) => setInputWord(e.target.value)}
-                placeholder="Örn: ERİN..." 
+                placeholder="Örn. AMU (Likçe A)"
                 className="flex-1 bg-black border border-[#D4AF37]/50 text-[#D4AF37] px-4 py-3 rounded focus:outline-none focus:border-[#FFD700] uppercase tracking-wider"
               />
               <button 
@@ -182,7 +202,7 @@ export default function YKOSAnalysisEngine() {
           <div className="text-center py-6 space-y-3">
             <RefreshCw className="w-8 h-8 text-[#FFD700] animate-spin mx-auto" />
             <p className="text-xs tracking-widest text-[#D4AF37]/80 animate-pulse">
-              KABUK SOYMA (DESOĞANDIRMA) OPERASYONU YÜRÜTÜLÜYOR...
+              KAYITLAR TARANIYOR…
             </p>
           </div>
         ) : result ? (
@@ -195,11 +215,41 @@ export default function YKOSAnalysisEngine() {
           ) : (
           <div className="space-y-4">
             <div className="flex items-center justify-between border-b border-[#D4AF37]/20 pb-2">
-              <span className="text-xs uppercase text-[#D4AF37]/60">ANALİZ SONUCU & TÖZ EŞLEŞMESİ</span>
+              <span className="text-xs uppercase text-[#D4AF37]/60">ANALİZ KAYDI</span>
               <span className="text-xs text-[#FFD700] font-bold bg-[#D4AF37]/10 px-2.5 py-0.5 rounded border border-[#D4AF37]/30">
-                {result.resonance}
+                {result.term ? "Kaynaklı sözlük kaydı" : "Ön çalışma yorumu"}
               </span>
             </div>
+            {result.term ? (
+              <dl style={{ display: "grid", gap: "12px", margin: 0 }}>
+                <div className="bg-black/60 p-3 border border-[#D4AF37]/20 rounded">
+                  <dt className="font-bold text-[#FFD700]">Kaynak kaydı</dt>
+                  <dd style={{ margin: "6px 0 0" }}>
+                    <strong>{result.term}</strong> · {result.meaning}
+                    {result.variants.length > 0 && <div>Varyantlar · {result.variants.join(", ")}</div>}
+                    {result.confidence !== "reviewed" && <div>Okuma veya anlam ihtiyatlı değerlendirilmelidir.</div>}
+                    {result.term.startsWith("*") && <div>Yıldızlı biçimin bağımsız tanıklığı için kaynak notuna bakınız.</div>}
+                    <div>Kaynak · {result.source.short} · {result.source.title}</div>
+                    <div>Genel kronoloji · {result.source.chronology}</div>
+                    <div>Genel coğrafya · {result.source.geography}</div>
+                    <div>En eski belgeli tanıklık · {result.source.witness || "Bu kayıtta belirtilmemiş"}</div>
+                    <div>{result.source.note}</div>
+                  </dd>
+                </div>
+                <div className="bg-black/60 p-3 border border-[#D4AF37]/20 rounded">
+                  <dt className="font-bold text-[#FFD700]">Karşılaştırma</dt>
+                  <dd style={{ margin: "6px 0 0" }}>Aranan biçim “{result.query}”, sözlükte “{result.term}” kaydına karşılık geliyor.</dd>
+                </div>
+                <div className="bg-black/60 p-3 border border-[#D4AF37]/20 rounded">
+                  <dt className="font-bold text-[#FFD700]">YKOS yorumu</dt>
+                  <dd style={{ margin: "6px 0 0" }}>Bu kayıt için diller arası YKOS yorumu girilmemiş.</dd>
+                </div>
+                <div className="bg-black/60 p-3 border border-[#D4AF37]/20 rounded">
+                  <dt className="font-bold text-[#FFD700]">Sonuç</dt>
+                  <dd style={{ margin: "6px 0 0" }}>Sözlük kaydı bulundu. Diller arası sonuç için karşılaştırmalı kanıt gerekir.</dd>
+                </div>
+              </dl>
+            ) : (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
               <div className="bg-black/60 p-3 border border-[#D4AF37]/20 rounded">
                 <span className="block text-[10px] text-[#D4AF37]/50 uppercase">Arındırılmış Kök-Hece</span>
@@ -214,6 +264,7 @@ export default function YKOSAnalysisEngine() {
                 <span className="text-xs text-[#D4AF37]/90">{result.shell}</span>
               </div>
             </div>
+            )}
           </div>
           )
         ) : (
