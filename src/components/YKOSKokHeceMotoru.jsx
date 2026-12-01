@@ -159,7 +159,16 @@ function uretKokAilesi(kokGirdi, baslangicTur = "İSİM", maxKusak = 2) {
         elenenler.push({
           kaynak: aktif.sozcuk,
           ek: ekKaydi.ek,
-          neden: `Tür uyuşmazlığı (${aktif.tur} -> ${ekKaydi.girisTur})`,
+          neden: `Tür uyuşmazlığı (girdi: ${aktif.tur}, ekin beklediği: ${ekKaydi.girisTur})`,
+        });
+        continue;
+      }
+
+      if (ekKaydi.katman === "YAPIM" && sonEk?.id === ekKaydi.id) {
+        elenenler.push({
+          kaynak: aktif.sozcuk,
+          ek: ekKaydi.ek,
+          neden: "Aynı yapım eki art arda uygulanamaz",
         });
         continue;
       }
