@@ -4,6 +4,7 @@ import { HATTIC_LEXICON, HATTIC_RECORD_COUNT, normalizeHattic } from '../data/ha
 import { HITTITE_LEXICON, HITTITE_RECORD_COUNT, normalizeHittite } from '../data/hittiteLexicon';
 import { LUWIAN_LEXICON, LUWIAN_RECORD_COUNT, normalizeLuwian } from '../data/luwianLexicon';
 import { LYCIAN_LEXICON, LYCIAN_RECORD_COUNT, normalizeLycian } from '../data/lycianLexicon';
+import { URARTIAN_LEXICON, URARTIAN_RECORD_COUNT, normalizeUrartian } from '../data/urartianLexicon';
 const ANCIENT_LANGUAGE_GROUPS = [
   { label: "Anadolu ve Ege", options: [
     { value: "HATTİCE", label: "Hattice — Anadolu" },
@@ -72,12 +73,14 @@ export default function YKOSAnalysisEngine() {
 
   const normalizers = {
     HATTİCE: normalizeHattic,
+    URARTUCA: normalizeUrartian,
     HITITCE: normalizeHittite,
     LUWICE: normalizeLuwian,
     LİKÇE: normalizeLycian,
   };
 
   const database = {
+    'URARTUCA': URARTIAN_LEXICON,
     'HITITCE': HITTITE_LEXICON,
     'LUWICE': LUWIAN_LEXICON,
     'LİKÇE': LYCIAN_LEXICON,
@@ -155,6 +158,9 @@ export default function YKOSAnalysisEngine() {
               </optgroup>
             ))}
           </select>
+          {selectedLayer === 'URARTUCA' && (
+            <p>{URARTIAN_RECORD_COUNT} kaynaklı Urartuca sözlük maddesi</p>
+          )}
           {selectedLayer === 'HATTİCE' && (
             <p className="mt-2 text-[10px] text-[#D4AF37]/60">{HATTIC_RECORD_COUNT} kaynaklı temel sözvarlığı kaydı yüklü</p>
           )}
@@ -225,15 +231,16 @@ export default function YKOSAnalysisEngine() {
                 <div className="bg-black/60 p-3 border border-[#D4AF37]/20 rounded">
                   <dt className="font-bold text-[#FFD700]">Kaynak kaydı</dt>
                   <dd style={{ margin: "6px 0 0" }}>
-                    <strong>{result.term}</strong> · {result.meaning}
+                    <strong>{result.term}</strong>
+                    <div>Türkçe anlam karşılığı · {result.meaning}</div>
                     {result.variants.length > 0 && <div>Varyantlar · {result.variants.join(", ")}</div>}
                     {result.confidence !== "reviewed" && <div>Okuma veya anlam ihtiyatlı değerlendirilmelidir.</div>}
                     {result.term.startsWith("*") && <div>Yıldızlı biçimin bağımsız tanıklığı için kaynak notuna bakınız.</div>}
-                    <div>Kaynak · {result.source.short} · {result.source.title}</div>
-                    <div>Genel kronoloji · {result.source.chronology}</div>
-                    <div>Genel coğrafya · {result.source.geography}</div>
-                    <div>En eski belgeli tanıklık · {result.source.witness || "Bu kayıtta belirtilmemiş"}</div>
-                    <div>{result.source.note}</div>
+                    <div>Kaynak · {result.source.url ? <a href={result.source.url}>{result.source.title}</a> : <>{result.source.short} · {result.source.title}</>}</div>
+                    {result.source.chronology && <div>Genel kronoloji · {result.source.chronology}</div>}
+                    {result.source.geography && <div>Genel coğrafya · {result.source.geography}</div>}
+                    {result.source.witness && <div>En eski belgeli tanıklık · {result.source.witness}</div>}
+                    {result.source.note && <div>{result.source.note}</div>}
                   </dd>
                 </div>
                 <div className="bg-black/60 p-3 border border-[#D4AF37]/20 rounded">
