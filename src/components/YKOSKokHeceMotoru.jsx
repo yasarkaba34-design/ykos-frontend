@@ -218,8 +218,9 @@ function dosyaIndir(icerik, ad, tip) {
 }
 
 export default function YKOSKokHeceMotoru() {
-  const [girdi, setGirdi] = useState("taş");
-  const [kokTur, setKokTur] = useState("İSİM");
+  const fromAtlas = new URLSearchParams(window.location.search).get("atlas") === "bil";
+  const [girdi, setGirdi] = useState(fromAtlas ? "bil" : "taş");
+  const [kokTur, setKokTur] = useState(fromAtlas ? "FİİL" : "İSİM");
   const [maxKusak, setMaxKusak] = useState(2);
 
   const heceler = useMemo(() => hecelereAyir(girdi), [girdi]);

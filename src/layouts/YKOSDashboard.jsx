@@ -353,6 +353,9 @@ export default function YKOSDashboard({
               <button onClick={() => { setMenuOpen(false); onNavigateAtlas(); }} style={btnBaseStyle}>
                 🗺️ {t.nav?.atlas || "DAMGA ATLASI"}
               </button>
+              <a href="/dil-atlasi" style={{ ...btnBaseStyle, textDecoration: "none", color: "#ffd700", whiteSpace: "normal" }}>
+                🌐 {currentLang === "en" ? "GLOBAL LANGUAGE ATLAS" : "KÜRESEL DİL ATLASI"}
+              </a>
               
               <button onClick={() => { setMenuOpen(false); onNavigateEngine(); }} style={btnBaseStyle}>
                 ⚙️ {t.nav?.engine || "OKUMA & ANALİZ MOTORU"}
