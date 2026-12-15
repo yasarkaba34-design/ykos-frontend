@@ -1,0 +1,282 @@
+[
+  {
+    "id": "turk-anadolu",
+    "name": "Türk Dili – Anadolu ve Balkan Sahası (Oğuz)",
+    "layer": "turk_ana",
+    "layerLabel": "Türk Dili ve Lehçeleri (Ana Gövde)",
+    "coords": [
+      39.9,
+      32.8
+    ],
+    "rootExample": "göz / kör / gör-",
+    "suffixChain": "gör-ün-tü-le-me-ler-imiz-den",
+    "rootStability": "Çok Yüksek (Kök sabit kalır)",
+    "toponymyNote": "Anadolu dağ, akarsu ve yerleşim adlarında tek heceli kök-damga eşleşmeleri yoğun.",
+    "sampleWords": [
+      "su",
+      "taş",
+      "dağ",
+      "ak",
+      "kara",
+      "yol",
+      "gün",
+      "ay"
+    ],
+    "svgPos": {
+      "x": 565,
+      "y": 215
+    }
+  },
+  {
+    "id": "turk-ortaasya",
+    "name": "Türk Dili – Orta Asya Sahası (Kıpçak & Karluk)",
+    "layer": "turk_ana",
+    "layerLabel": "Türk Dili ve Lehçeleri (Ana Gövde)",
+    "coords": [
+      43.2,
+      76.9
+    ],
+    "rootExample": "bil- / bilgü / bilig",
+    "suffixChain": "bil-im-sel-leş-tir-il-e-me-yen",
+    "rootStability": "Çok Yüksek (Ünlü ve ünsüz uyumu belirgin)",
+    "toponymyNote": "Tanrı Dağları, Issık Göl ve Orhun havzası yazıt ve tamga merkezleriyle doğrudan örtüşür.",
+    "sampleWords": [
+      "suv",
+      "taş",
+      "tağ",
+      "ak",
+      "kara",
+      "yol",
+      "kün",
+      "ay"
+    ],
+    "svgPos": {
+      "x": 675,
+      "y": 205
+    }
+  },
+  {
+    "id": "turk-sibirya",
+    "name": "Türk Dili – Sibirya ve Saha (Yakut) Sahası",
+    "layer": "turk_ana",
+    "layerLabel": "Türk Dili ve Lehçeleri (Ana Gövde)",
+    "coords": [
+      62.0,
+      129.7
+    ],
+    "rootExample": "kün / küy- / tün",
+    "suffixChain": "kün-dü-zü-müz-de-ki-ler",
+    "rootStability": "Çok Yüksek (Arkaik kök-hece ses değerleri korunmuş)",
+    "toponymyNote": "Lena havzası ve Altay-Sayan hattında erken dönem kök ses yapısı izlenebilir.",
+    "sampleWords": [
+      "uu",
+      "taas",
+      "xaya",
+      "ürüŋ",
+      "xara",
+      "suol",
+      "kün",
+      "ıy"
+    ],
+    "svgPos": {
+      "x": 790,
+      "y": 135
+    }
+  },
+  {
+    "id": "turk-idilural",
+    "name": "Türk Dili – İdil-Ural ve Kafkasya Sahası",
+    "layer": "turk_ana",
+    "layerLabel": "Türk Dili ve Lehçeleri (Ana Gövde)",
+    "coords": [
+      55.8,
+      49.1
+    ],
+    "rootExample": "yaz- / çiz- / tamga",
+    "suffixChain": "yaz-dır-ıl-a-bil-ecek-ler",
+    "rootStability": "Yüksek (Sondan eklemeli zincir yapısı tam korunmuş)",
+    "toponymyNote": "İdil (Volga) ve Kafkas geçitlerindeki boy damgaları ve yer adlarıyla yüksek uyum.",
+    "sampleWords": [
+      "su",
+      "taş",
+      "taw",
+      "ak",
+      "kara",
+      "yul",
+      "kön",
+      "ay"
+    ],
+    "svgPos": {
+      "x": 605,
+      "y": 165
+    }
+  },
+  {
+    "id": "avrasya-mogol",
+    "name": "Moğolca ve Tunguzca Kuşağı",
+    "layer": "avrasya",
+    "layerLabel": "Avrasya Sondan Eklemeli Kuşağı",
+    "coords": [
+      47.9,
+      106.9
+    ],
+    "rootExample": "yabu- (gitmek) / bicig (yazı)",
+    "suffixChain": "bicig-üd-ün-iyen",
+    "rootStability": "Yüksek (Sabit kök + ardışık hal/iyelik ekleri)",
+    "toponymyNote": "Bozkır kültür sahasında ortak söz varlığı ve bitişken ek sıralaması.",
+    "sampleWords": [
+      "usun",
+      "çuluu",
+      "uul",
+      "çagaan",
+      "xar",
+      "zam",
+      "naran",
+      "sar"
+    ],
+    "svgPos": {
+      "x": 745,
+      "y": 190
+    }
+  },
+  {
+    "id": "avrasya-finugor",
+    "name": "Fin-Ugor Kolu (Fince, Estonca, Macarca)",
+    "layer": "avrasya",
+    "layerLabel": "Avrasya Sondan Eklemeli Kuşağı",
+    "coords": [
+      60.2,
+      24.9
+    ],
+    "rootExample": "talo (ev) / käsi (el)",
+    "suffixChain": "talo-i-ssa-ni-kin (evlerimde de)",
+    "rootStability": "Yüksek (Ünlü uyumu ve zengin durum ekleri)",
+    "toponymyNote": "Kuzey Avrasya göl ve orman toponimisinde bitişken yapı.",
+    "sampleWords": [
+      "vesi",
+      "kivi",
+      "vuori",
+      "valkoinen",
+      "musta",
+      "tie",
+      "päivä",
+      "kuu"
+    ],
+    "svgPos": {
+      "x": 545,
+      "y": 145
+    }
+  },
+  {
+    "id": "avrasya-kore-japon",
+    "name": "Korece ve Japonca Sahası",
+    "layer": "avrasya",
+    "layerLabel": "Avrasya Sondan Eklemeli Kuşağı",
+    "coords": [
+      36.5,
+      136.0
+    ],
+    "rootExample": "ka- (gitmek) / tabe- (yemek)",
+    "suffixChain": "tabe-sase-rare-nakatta",
+    "rootStability": "Yüksek (Eylem köküne ardışık kip/zaman/çatı ekleri)",
+    "toponymyNote": "Söz dizimi (Özne-Nesne-Yüklem) ve ek zincirleme mantığında yapısal paralellik.",
+    "sampleWords": [
+      "mizu/mul",
+      "ishi/dol",
+      "yama/san",
+      "shiro/hin",
+      "kuro/geom",
+      "michi/gil",
+      "hi/nal",
+      "tsuki/dal"
+    ],
+    "svgPos": {
+      "x": 830,
+      "y": 225
+    }
+  },
+  {
+    "id": "guneyasya-dravid",
+    "name": "Dravid Dilleri (Tamilce, Teluguca, Kannada)",
+    "layer": "guney_asya",
+    "layerLabel": "Güney Asya (Dravid)",
+    "coords": [
+      13.1,
+      80.3
+    ],
+    "rootExample": "cey- (yapmak) / maram (ağaç)",
+    "suffixChain": "maram-kaL-il-iruntu (ağaçlardan)",
+    "rootStability": "Çok Yüksek (Kök değişmeden çoğul ve durum ekleri alır)",
+    "toponymyNote": "Güney Hindistan yer adlarında düzenli son ek kalıpları (-ur, -nadu).",
+    "sampleWords": [
+      "nīr",
+      "kal",
+      "malai",
+      "veḷḷai",
+      "karuppu",
+      "vaḻi",
+      "nāḷ",
+      "nilā"
+    ],
+    "svgPos": {
+      "x": 685,
+      "y": 310
+    }
+  },
+  {
+    "id": "amerika-kecuva",
+    "name": "Keçuva (Quechua) ve Aymara (And Dağları)",
+    "layer": "amerika",
+    "layerLabel": "Amerika Yerli Dilleri",
+    "coords": [
+      -13.5,
+      -71.9
+    ],
+    "rootExample": "wasi (ev) / riku- (görmek)",
+    "suffixChain": "wasi-y-kuna-pi-taq (evlerimde de)",
+    "rootStability": "Çok Yüksek (Düzenli, kurallı sondan eklemeli morfoloji)",
+    "toponymyNote": "And bölgesi yer adlarında (Qusqu, Titiqaqa) kök-ek ayrışması belirgin.",
+    "sampleWords": [
+      "unu/yaku",
+      "rumi",
+      "urqu",
+      "yuraq",
+      "yana",
+      "ñan",
+      "inti",
+      "killa"
+    ],
+    "svgPos": {
+      "x": 295,
+      "y": 385
+    }
+  },
+  {
+    "id": "amerika-nahuatl",
+    "name": "Nahuatl ve Mezoamerika Sahası",
+    "layer": "amerika",
+    "layerLabel": "Amerika Yerli Dilleri",
+    "coords": [
+      19.4,
+      -99.1
+    ],
+    "rootExample": "kal- (ev) / atl (su)",
+    "suffixChain": "no-kal-tzin-ko (küçük evimde)",
+    "rootStability": "Yüksek (Kök birleştirme ve düzenli ek dizilimi)",
+    "toponymyNote": "Yer adlarında (-tlan, -tepec, -co) sabit son ek işaretleyicileri.",
+    "sampleWords": [
+      "atl",
+      "tetl",
+      "tepetl",
+      "iztac",
+      "tliltic",
+      "ohtli",
+      "tonatiuh",
+      "metztli"
+    ],
+    "svgPos": {
+      "x": 225,
+      "y": 285
+    }
+  }
+]

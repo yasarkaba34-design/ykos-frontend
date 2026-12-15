@@ -218,8 +218,8 @@ function dosyaIndir(icerik, ad, tip) {
 }
 
 export default function YKOSKokHeceMotoru() {
-  const fromAtlas = new URLSearchParams(window.location.search).get("atlas") === "bil";
-  const [girdi, setGirdi] = useState(fromAtlas ? "bil" : "taş");
+  const fromAtlas = new URLSearchParams(window.location.search).get("atlas") === "gor";
+  const [girdi, setGirdi] = useState(fromAtlas ? "gör" : "taş");
   const [kokTur, setKokTur] = useState(fromAtlas ? "FİİL" : "İSİM");
   const [maxKusak, setMaxKusak] = useState(2);
 
@@ -309,6 +309,7 @@ export default function YKOSKokHeceMotoru() {
           <label htmlFor="ykos-kok" style={{ display: "block", fontSize: "0.8rem", color: "#cbd5e1", marginBottom: "6px" }}>
             Kök veya gövde
           </label>
+          {fromAtlas && <p><a style={{color:"#ffd700"}} href="/kuresel-dil-atlasi">← Küresel Dil Atlası</a></p>}
           <input id="ykos-kok"
             type="text"
             value={girdi}

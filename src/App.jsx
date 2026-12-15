@@ -22,6 +22,7 @@ import YalinVeriGirisi from "./pages/YalinVeriGirisi";
 import OpsCenter from "./layouts/OpsCenter";
 import BubbleMatrix from "./mega/BubbleMatrix";
 import RootInventory from "./pages/RootInventory";
+import YKOSKureselHarita from "./components/YKOSKureselHarita";
 import AtlasMap from "./mega/AtlasMap";
 import Hakkimizda from "./pages/Hakkimizda";
 import ReadingPanel from "./components/ReadingPanel";
@@ -228,6 +229,7 @@ function App() {
           }
         />
 
+        <Route path="/kuresel-dil-atlasi" element={<YKOSKureselHarita />} />
         {/* ATLAS */}
         <Route path="/atlas" element={<AtlasMap />} />
 
