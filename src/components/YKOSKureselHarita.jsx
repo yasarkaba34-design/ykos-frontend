@@ -14,14 +14,6 @@ export default function YKOSKureselHarita() {
   const [zoom, setZoom] = useState(1);
   const [wide, setWide] = useState(false);
   const frame = React.useRef(null);
-  React.useLayoutEffect(() => {
-    const box = frame.current;
-    if (!box) return;
-    const p = selectedNode?.svgPos || {x:500,y:250};
-    box.scrollLeft = box.scrollWidth * p.x / 1000 - box.clientWidth / 2;
-    box.scrollTop = box.scrollHeight * p.y / 500 - box.clientHeight / 2;
-  }, [zoom, wide, selectedId, searchQuery]);
-  
   const [activeLayers, setActiveLayers] = useState(['turk_ana', 'avrasya', 'guney_asya', 'amerika']);
   const [selectedId, setSelectedId] = useState('turk-anadolu');
   const [searchQuery, setSearchQuery] = useState('');
@@ -52,6 +44,14 @@ export default function YKOSKureselHarita() {
     [selectedId, filteredData]
   );
 
+  React.useLayoutEffect(() => {
+    const box = frame.current;
+    if (!box) return;
+    const p = selectedNode?.svgPos || {x:500,y:250};
+    box.scrollLeft = box.scrollWidth * p.x / 1000 - box.clientWidth / 2;
+    box.scrollTop = box.scrollHeight * p.y / 500 - box.clientHeight / 2;
+  }, [zoom, wide, selectedNode]);
+  
   const getLayerColor = (layerId) => LAYERS.find((l) => l.id === layerId)?.color || '#F59E0B';
 
   const handleCopyJson = () => {
