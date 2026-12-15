@@ -11,6 +11,17 @@ const LAYERS = [
 ];
 
 export default function YKOSKureselHarita() {
+  const [zoom, setZoom] = useState(1);
+  const [wide, setWide] = useState(false);
+  const frame = React.useRef(null);
+  React.useLayoutEffect(() => {
+    const box = frame.current;
+    if (!box) return;
+    const p = selectedNode?.svgPos || {x:500,y:250};
+    box.scrollLeft = box.scrollWidth * p.x / 1000 - box.clientWidth / 2;
+    box.scrollTop = box.scrollHeight * p.y / 500 - box.clientHeight / 2;
+  }, [zoom, wide, selectedId, searchQuery]);
+  
   const [activeLayers, setActiveLayers] = useState(['turk_ana', 'avrasya', 'guney_asya', 'amerika']);
   const [selectedId, setSelectedId] = useState('turk-anadolu');
   const [searchQuery, setSearchQuery] = useState('');
@@ -108,14 +119,22 @@ export default function YKOSKureselHarita() {
         </div>
 
         {/* Ana Harita ve Sağ Detay Paneli */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className={wide ? "grid khWide" : "grid"}>
           {/* Sol: Etkileşimli Dünya Haritası */}
           <div className="lg:col-span-8 bg-[#0B1221] border border-amber-500/20 rounded-xl p-4 relative overflow-hidden">
             <div className="text-xs text-slate-400 mb-2 flex justify-between items-center">
               <span>Koordinatlı Kök-Hece Dağılım Haritası (Düğüme tıklayarak inceleyin)</span>
               <span className="text-amber-400 font-mono">{filteredData.length} Aktif Bölge</span>
             </div>
-            <svg viewBox="0 0 1000 500" className="w-full h-auto bg-[#060911] rounded-lg border border-slate-800/80">
+            <div className="khTools">
+              <button aria-label="Uzaklaştır" disabled={zoom<=1} onClick={()=>setZoom(zoom-.5)}>−</button>
+              <output aria-live="polite">%{zoom*100}</output>
+              <button aria-label="Yakınlaştır" disabled={zoom>=3} onClick={()=>setZoom(zoom+.5)}>+</button>
+              <button onClick={()=>setZoom(1)}>Sıfırla</button>
+              <button aria-pressed={wide} onClick={()=>setWide(!wide)}>{wide?'Paneli yana al':'Haritayı genişlet'}</button>
+            </div>
+            <div className="khFrame" ref={frame} tabIndex={0} aria-label="Kaydırılabilir dünya haritası">
+            <svg style={{width:zoom*100+'%',minWidth:zoom*780+'px',display:'block'}} viewBox="0 0 1000 500" className="w-full h-auto bg-[#060911] rounded-lg border border-slate-800/80">
               {/* Enlem-Boylam Izgarası */}
               {[100, 200, 300, 400].map((y) => (
                 <line key={y} x1="0" y1={y} x2="1000" y2={y} stroke="#1E293B" strokeWidth="0.7" strokeDasharray="4 4" />
@@ -152,14 +171,30 @@ export default function YKOSKureselHarita() {
 
               {/* Bölge Düğümleri */}
               {filteredData.map((node) => {
+                const [label,dx,dy] = ({
+                  'turk-anadolu':['Anadolu · Balkanlar',-24,24],
+                  'turk-ortaasya':['Orta Asya',-10,49],
+                  'turk-sibirya':['Sibirya',16,-36],
+                  'turk-idilural':['İdil-Ural',20,-43],
+                  'avrasya-mogol':['Moğol · Tunguz',23,-18],
+                  'avrasya-finugor':['Fin-Ugor',-25,-17],
+                  'avrasya-kore-japon':['Kore · Japonya',17,31],
+                  'guneyasya-dravid':['Dravid',22,23],
+                  'amerika-kecuva':['Keçuva · Aymara',26,23],
+                  'amerika-nahuatl':['Nahuatl',25,-21]
+                })[node.id] || [node.name,20,20];
                 const isSelected = selectedNode?.id === node.id;
                 const color = getLayerColor(node.layer);
                 return (
                   <g
-                    key={node.id}
+                    key={node.id} role="button" tabIndex={0} aria-label={node.name} aria-pressed={isSelected}
+                    onKeyDown={e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();setSelectedId(node.id)}}}
                     onClick={() => setSelectedId(node.id)}
                     className="cursor-pointer transition-transform"
                   >
+                    <title>{node.name}</title>
+                    <line x1={node.svgPos.x} y1={node.svgPos.y} x2={node.svgPos.x+dx} y2={node.svgPos.y+dy} stroke={color} opacity=".75"/>
+                    <circle cx={node.svgPos.x} cy={node.svgPos.y} r="24" fill="transparent"/>
                     {isSelected && (
                       <circle
                         cx={node.svgPos.x}
@@ -180,18 +215,18 @@ export default function YKOSKureselHarita() {
                       strokeWidth="2"
                     />
                     <text
-                      x={node.svgPos.x + 11}
-                      y={node.svgPos.y + 4}
+                      x={node.svgPos.x + dx} textAnchor={dx<0?"end":"start"} stroke="#060911" strokeWidth="5" paintOrder="stroke"
+                      y={node.svgPos.y + dy + 5}
                       fill={isSelected ? '#FDE68A' : '#CBD5E1'}
-                      fontSize="11"
+                      fontSize="17"
                       fontWeight={isSelected ? 'bold' : 'normal'}
                     >
-                      {node.name.split('–')[0].split('(')[0].trim()}
+                      {label}
                     </text>
                   </g>
                 );
               })}
-            </svg>
+            </svg></div>
           </div>
 
           {/* Sağ: Seçili Bölge Kök-Ek Çözümleme Paneli */}
@@ -221,7 +256,7 @@ export default function YKOSKureselHarita() {
                 <div className="bg-[#070B14] border border-slate-800 rounded-lg p-3 space-y-2">
                   <div className="text-xs text-slate-400">Kök-Hece Yapısı</div>
                   <div className="text-sm font-mono text-amber-400">{selectedNode.rootExample}</div>
-                  {selectedNode.id === 'turk-anadolu' && <a href="/kok-hece-motoru?atlas=gor">“gör” kökünü motorda incele →</a>}
+                  {selectedNode.id === 'turk-anadolu' && <a className="khMotor" href="/kok-hece-motoru?atlas=gor">“gör” kökünü motorda incele →</a>}
                   <div className="text-xs text-slate-400 pt-1">Sondan Eklemeli Zincir Örneği</div>
                   <div className="text-sm font-mono text-sky-300">{selectedNode.suffixChain}</div>
                 </div>

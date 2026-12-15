@@ -23,3 +23,14 @@
 #khAtlas table{width:100%;min-width:670px;text-align:left;border-collapse:collapse}
 #khAtlas :is(td,th){padding:10px;border-bottom:1px solid #30405b}
 @media(max-width:850px){#khAtlas .grid{grid-template-columns:100%}#khAtlas .grid>div:first-child{overflow:auto}#khAtlas svg.w-full{min-width:620px}}
+
+#khAtlas a.khMotor{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 17px;margin:14px 0 20px;border-radius:10px;background:#ffcf70;color:#101b2e;font:700 16px/1.5 system-ui;text-decoration:none}
+#khAtlas a.khMotor:hover{background:#ffe3a5}
+#khAtlas .grid.khWide{grid-template-columns:100%}
+#khAtlas .grid>div:first-child{overflow:hidden}
+#khAtlas .khFrame{overflow:auto;max-height:65vh;border-radius:10px;scrollbar-color:#718baa #101b2e}
+#khAtlas .khTools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}
+#khAtlas .khTools button{min-width:44px;min-height:44px}
+#khAtlas .khTools button:disabled{opacity:.5;cursor:default}
+#khAtlas .khTools output{color:#ffd57b;min-width:50px;text-align:center}
+#khAtlas :focus-visible{outline:3px solid #78d9ff;outline-offset:2px}
