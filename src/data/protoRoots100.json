@@ -679,14 +679,6 @@
       "geo": "Hattuşa"
     },
     {
-      "id": 84,
-      "label": "akıl",
-      "proto_hece": "A-KIL",
-      "ritim": "A+K",
-      "semiyotik": "ışık → düşünce → akıl",
-      "geo": "İç Anadolu"
-    },
-    {
       "id": 85,
       "label": "düşünce",
       "proto_hece": "TU-ŠA-AN-KI",
@@ -813,6 +805,915 @@
       "ritim": "A+U+N+SA",
       "semiyotik": "bütün → kapsam → evrensel",
       "geo": "Kilikya"
+    },
+    {
+      "id": 101,
+      "label": "dere",
+      "category": "Doğa–Coğrafya",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 102,
+      "label": "çay",
+      "category": "Doğa–Coğrafya",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 103,
+      "label": "ırmak",
+      "category": "Doğa–Coğrafya",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 104,
+      "label": "göl",
+      "category": "Doğa–Coğrafya",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 105,
+      "label": "pınar",
+      "category": "Doğa–Coğrafya",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 106,
+      "label": "kaynak",
+      "category": "Doğa–Coğrafya",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 107,
+      "label": "vadi",
+      "category": "Doğa–Coğrafya",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 108,
+      "label": "ova",
+      "category": "Doğa–Coğrafya",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 109,
+      "label": "tepe",
+      "category": "Doğa–Coğrafya",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 110,
+      "label": "sırt",
+      "category": "Doğa–Coğrafya",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 111,
+      "label": "yamaç",
+      "category": "Doğa–Coğrafya",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 112,
+      "label": "boğaz",
+      "category": "Doğa–Coğrafya",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 113,
+      "label": "kıyı",
+      "category": "Doğa–Coğrafya",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 114,
+      "label": "ada",
+      "category": "Doğa–Coğrafya",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 115,
+      "label": "burun",
+      "category": "Doğa–Coğrafya",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 116,
+      "label": "koy",
+      "category": "Doğa–Coğrafya",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 117,
+      "label": "kaya",
+      "category": "Doğa–Coğrafya",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 118,
+      "label": "kum",
+      "category": "Doğa–Coğrafya",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 119,
+      "label": "çakıl",
+      "category": "Doğa–Coğrafya",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 120,
+      "label": "buz",
+      "category": "Doğa–Coğrafya",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 121,
+      "label": "sis",
+      "category": "Doğa–Coğrafya",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 122,
+      "label": "alın",
+      "category": "İnsan–Beden",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 123,
+      "label": "kaş",
+      "category": "İnsan–Beden",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 124,
+      "label": "kirpik",
+      "category": "İnsan–Beden",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 125,
+      "label": "yanak",
+      "category": "İnsan–Beden",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 126,
+      "label": "ağız",
+      "category": "İnsan–Beden",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 127,
+      "label": "diş",
+      "category": "İnsan–Beden",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 128,
+      "label": "dudak",
+      "category": "İnsan–Beden",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 129,
+      "label": "çene",
+      "category": "İnsan–Beden",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 130,
+      "label": "boyun",
+      "category": "İnsan–Beden",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 131,
+      "label": "ense",
+      "category": "İnsan–Beden",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 132,
+      "label": "kol",
+      "category": "İnsan–Beden",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 133,
+      "label": "dirsek",
+      "category": "İnsan–Beden",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 134,
+      "label": "bilek",
+      "category": "İnsan–Beden",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 135,
+      "label": "parmak",
+      "category": "İnsan–Beden",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 136,
+      "label": "tırnak",
+      "category": "İnsan–Beden",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 137,
+      "label": "göğüs",
+      "category": "İnsan–Beden",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 138,
+      "label": "karın",
+      "category": "İnsan–Beden",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 139,
+      "label": "bel",
+      "category": "İnsan–Beden",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 140,
+      "label": "diz",
+      "category": "İnsan–Beden",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 141,
+      "label": "ayak",
+      "category": "İnsan–Beden",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 142,
+      "label": "kedi",
+      "category": "Hayvan–Bitki",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 143,
+      "label": "koyun",
+      "category": "Hayvan–Bitki",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 144,
+      "label": "keçi",
+      "category": "Hayvan–Bitki",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 145,
+      "label": "inek",
+      "category": "Hayvan–Bitki",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 146,
+      "label": "öküz",
+      "category": "Hayvan–Bitki",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 147,
+      "label": "boğa",
+      "category": "Hayvan–Bitki",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 148,
+      "label": "eşek",
+      "category": "Hayvan–Bitki",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 149,
+      "label": "tavşan",
+      "category": "Hayvan–Bitki",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 150,
+      "label": "geyik",
+      "category": "Hayvan–Bitki",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 151,
+      "label": "karınca",
+      "category": "Hayvan–Bitki",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 152,
+      "label": "kelebek",
+      "category": "Hayvan–Bitki",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 153,
+      "label": "kartal",
+      "category": "Hayvan–Bitki",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 154,
+      "label": "turna",
+      "category": "Hayvan–Bitki",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 155,
+      "label": "ördek",
+      "category": "Hayvan–Bitki",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 156,
+      "label": "ceviz",
+      "category": "Hayvan–Bitki",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 157,
+      "label": "dut",
+      "category": "Hayvan–Bitki",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 158,
+      "label": "kiraz",
+      "category": "Hayvan–Bitki",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 159,
+      "label": "meşe",
+      "category": "Hayvan–Bitki",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 160,
+      "label": "kavak",
+      "category": "Hayvan–Bitki",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 161,
+      "label": "çam",
+      "category": "Hayvan–Bitki",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 162,
+      "label": "ocak",
+      "category": "Yaşam–Kültür",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 163,
+      "label": "çadır",
+      "category": "Yaşam–Kültür",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 164,
+      "label": "yurt",
+      "category": "Yaşam–Kültür",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 165,
+      "label": "oba",
+      "category": "Yaşam–Kültür",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 166,
+      "label": "kent",
+      "category": "Yaşam–Kültür",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 167,
+      "label": "duvar",
+      "category": "Yaşam–Kültür",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 168,
+      "label": "dam",
+      "category": "Yaşam–Kültür",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 169,
+      "label": "pencere",
+      "category": "Yaşam–Kültür",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 170,
+      "label": "kilit",
+      "category": "Yaşam–Kültür",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 171,
+      "label": "anahtar",
+      "category": "Yaşam–Kültür",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 172,
+      "label": "çekiç",
+      "category": "Yaşam–Kültür",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 173,
+      "label": "örs",
+      "category": "Yaşam–Kültür",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 174,
+      "label": "kürek",
+      "category": "Yaşam–Kültür",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 175,
+      "label": "saban",
+      "category": "Yaşam–Kültür",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 176,
+      "label": "değirmen",
+      "category": "Yaşam–Kültür",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 177,
+      "label": "dokuma",
+      "category": "Yaşam–Kültür",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 178,
+      "label": "iplik",
+      "category": "Yaşam–Kültür",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 179,
+      "label": "kilim",
+      "category": "Yaşam–Kültür",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 180,
+      "label": "pazar",
+      "category": "Yaşam–Kültür",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 181,
+      "label": "imece",
+      "category": "Yaşam–Kültür",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 182,
+      "label": "varlık",
+      "category": "Soyut–Sistem",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 183,
+      "label": "yokluk",
+      "category": "Soyut–Sistem",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 184,
+      "label": "ölçü",
+      "category": "Soyut–Sistem",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 185,
+      "label": "oran",
+      "category": "Soyut–Sistem",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 186,
+      "label": "sayı",
+      "category": "Soyut–Sistem",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 187,
+      "label": "biçim",
+      "category": "Soyut–Sistem",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 188,
+      "label": "bütün",
+      "category": "Soyut–Sistem",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 189,
+      "label": "parça",
+      "category": "Soyut–Sistem",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 190,
+      "label": "denge",
+      "category": "Soyut–Sistem",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 191,
+      "label": "uyum",
+      "category": "Soyut–Sistem",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 192,
+      "label": "neden",
+      "category": "Soyut–Sistem",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 193,
+      "label": "sonuç",
+      "category": "Soyut–Sistem",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 194,
+      "label": "başlangıç",
+      "category": "Soyut–Sistem",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 195,
+      "label": "son",
+      "category": "Soyut–Sistem",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 196,
+      "label": "yön",
+      "category": "Soyut–Sistem",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 197,
+      "label": "değer",
+      "category": "Soyut–Sistem",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 198,
+      "label": "doğru",
+      "category": "Soyut–Sistem",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 199,
+      "label": "yanlış",
+      "category": "Soyut–Sistem",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 200,
+      "label": "umut",
+      "category": "Soyut–Sistem",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
+    },
+    {
+      "id": 201,
+      "label": "bellek",
+      "category": "Soyut–Sistem",
+      "proto_hece": null,
+      "ritim": null,
+      "semiyotik": null,
+      "geo": null
     }
   ]
 }
