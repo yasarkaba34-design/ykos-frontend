@@ -487,6 +487,12 @@ export default function YKOSDashboard({
               <span style={{ background: "#ffd700", color: "#000", fontSize: "8.5px", fontWeight: "900", padding: "2px 6px", borderRadius: "3px" }}>{t.publishBadge || "YAYIN"}</span>
             </div>
 
+            {currentLang === "TR" && (
+              <a href="/turk-dili-ve-lehceleri.html" style={{ display: "block", color: "#f8fafc", background:"#13243b", padding: "12px", borderLeft: "3px solid #ffd700", borderRadius: "6px", lineHeight: 1.45, textDecoration: "none", marginBottom: "10px" }}>
+                <span style={{display:"block", color:"#ffd700",fontSize:"0.75rem"}}>DİL ARAŞTIRMALARI · Yaşar Kaba</span>
+                <strong>Türk dilleri değil, Türk dili ve lehçeleri</strong>
+              </a>
+            )}
             {rightColumnItems.map((item, idx) => {
               const itemImg = item.image || item.gorsel || item.imageUrl || item.resim;
               return (
