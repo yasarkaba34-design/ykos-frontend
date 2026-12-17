@@ -66,6 +66,15 @@ export default function ReadingPanel({ content }) {
         {!summary && !body && !shape && !culture && !image && (
           <p style={{ color: "#cbd5e1" }}>Bu kayıt için henüz ayrıntılı açıklama bulunmuyor.</p>
         )}
+        <aside lang="tr" style={{ marginTop: "2rem", padding: "1rem", borderLeft: "3px solid #ffd700", background: "#142337", color: "#e2e8f0", lineHeight: 1.65 }}>
+          <strong style={{ color: "#fff" }}>Araştırmaya katkıda bulunun</strong>
+          <p style={{ margin: "0.5rem 0" }}>
+            Araştırmacılar ve alan uzmanları, bu makalenin konusuyla ilgili bulgularını, belgelerini ve kaynaklarını{" "}
+            <a href="/veri" target="_blank" rel="noopener noreferrer" style={{ color: "#ffd700", fontWeight: 700, textDecoration: "underline" }}>Açık Veri formu</a>{" "}
+            üzerinden paylaşabilir. Lütfen açıklamada makalenin başlığını belirtin.
+          </p>
+          <p style={{ margin: 0 }}>Gönderiniz yöneticiye iletilir. Yönetici gönderinizi inceleyip onayladıktan sonra yayımlanır.</p>
+        </aside>
       </article>
     </main>
   );
