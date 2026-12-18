@@ -1,4 +1,7 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import YKOSGorselCozumleyici from "./YKOSGorselCozumleyici";
+import { buildMotorPayloadFromVision } from "./bindVisionToMotor";
+import glyphCatalog from "../data/damgalar";
 
 function darUnlu(govde) {
   const sonSesli = [...govde].reverse().find((harf) => "aeıioöuü".includes(harf));
@@ -222,6 +225,32 @@ export default function YKOSKokHeceMotoru() {
   const [girdi, setGirdi] = useState(fromAtlas ? "gör" : "taş");
   const [kokTur, setKokTur] = useState(fromAtlas ? "FİİL" : "İSİM");
   const [maxKusak, setMaxKusak] = useState(2);
+  const [batchText, setBatchText] = useState("");
+  const [visionRecords, setVisionRecords] = useState(() => {
+    try {
+      return JSON.parse(window.localStorage.getItem("ykos-vision-records") || "[]");
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem("ykos-vision-records", JSON.stringify(visionRecords));
+    } catch {
+      // Tarayıcı depolaması kapalıysa kayıtlar mevcut oturumda tutulmaya devam eder.
+    }
+  }, [visionRecords]);
+
+  const handleImportVisionAnalysis = (analysisRecord) => {
+    const payload = buildMotorPayloadFromVision(analysisRecord, glyphCatalog);
+
+    if (payload.sequenceText) {
+      setBatchText((prev) => (prev ? `${prev}\n${payload.sequenceText}` : payload.sequenceText));
+    }
+
+    setVisionRecords((prev) => [payload, ...prev]);
+  };
 
   const heceler = useMemo(() => hecelereAyir(girdi), [girdi]);
   const cekirdekKok = girdi.trim().toLocaleLowerCase("tr").normalize("NFC");
@@ -295,6 +324,29 @@ export default function YKOSKokHeceMotoru() {
         <button type="button" disabled={!analiz.dugumler.length} onClick={jsonAktar}>JSON indir</button>
         <button type="button" disabled={analiz.dugumler.length < 2} onClick={csvAktar}>CSV indir</button>
       </div>
+
+      <YKOSGorselCozumleyici
+        apiBase={import.meta.env.VITE_YKOS_VISION_API || "http://127.0.0.1:8000"}
+        glyphCatalog={glyphCatalog}
+        onExportToMotor={handleImportVisionAnalysis}
+      />
+
+      <section style={{ backgroundColor: "#0f172a", border: "1px solid #1e293b", borderRadius: 10, padding: 14, marginBottom: 20 }}>
+        <label htmlFor="ykos-vision-batch" style={{ display: "block", color: "#f5d061", marginBottom: 8 }}>
+          Vision → Modül 1 toplu kök-hece girdisi
+        </label>
+        <textarea
+          id="ykos-vision-batch"
+          value={batchText}
+          onChange={(event) => setBatchText(event.target.value)}
+          rows={5}
+          placeholder="Geçerli Vision dizileri burada satır satır birikir."
+          style={{ width: "100%", boxSizing: "border-box", padding: 10, background: "#060a13", color: "#f8fafc", border: "1px solid #334155", borderRadius: 8 }}
+        />
+        <p style={{ color: "#94a3b8", fontSize: "0.78rem", marginBottom: 0 }}>
+          {visionRecords.length} görsel arşiv kaydı tutuluyor. PENDING_MODEL ve sıfır puanlı adaylar bu alana eklenmez.
+        </p>
+      </section>
 
       {/* Kontroller */}
       <div
