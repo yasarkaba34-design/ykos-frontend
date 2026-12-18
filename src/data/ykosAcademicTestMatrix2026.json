@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "system": "YKOSKokHeceMotoru",
+  "updated_at": "2026-12-18",
+  "evidence_policy": {
+    "aktarilabilirlik": "Çalışmanın YKOS test hattına uyarlanma derecesi",
+    "kanit_durumu": "Kaynağın bibliyografik ve içerik doğrulama durumu",
+    "kural": "Aktarılabilirlik düzeyi kanıt durumu yerine kullanılamaz."
+  },
+  "records": [
+    {
+      "id": "YKOS-2026-01",
+      "yazarlar": [
+        "Züheyra Tokaç",
+        "Jennifer Cole"
+      ],
+      "yil": 2026,
+      "baslik": "Vowel cooccurrence as a predictor of perceived vowel similarity in Turkish",
+      "yayin_yeri": "Proceedings of the Workshop on Turkic and Languages in Contact with Turkic (Tu+10), Cilt 10, s. 86–100",
+      "yayin_tarihi": null,
+      "doi": null,
+      "kalici_baglanti": null,
+      "erisim_tarihi": "2026-12-18",
+      "ykos_katmani": "Ses-Biçim",
+      "aktarilabilirlik_duzeyi": "Güçlü",
+      "kanit_durumu": "henuz_dogrulanmadi",
+      "kaynak_dogrulama": {
+        "bibliyografik_kunye": "kullanici_tarafindan_saglandi",
+        "tam_metin_dogrulandi": false,
+        "deney_ve_orneklem_dogrulandi": false,
+        "not": "Cilt ve sayfa aralığı kaydedildi; DOI veya kalıcı bağlantı, tam metin ve kesin yayın tarihi doğrulaması bekliyor."
+      },
+      "anlam_alani": "fonoloji_unlu_uyumu",
+      "hedef_modul": "Modul_1_Batch_NLP",
+      "hipotez": "Sözlükteki ünlü birlikte-oluşum örüntüleri, konuşurların algıladığı ünlü benzerliğini anlamlı düzeyde yordar; ünlü uyumu periferallik etkisiyle güçlenir.",
+      "test_olcutleri": [
+        "Ünlü çifti eş-oluşum frekansı",
+        "Algısal benzerlik korelasyonu",
+        "Ünlü uyumu/periferallik sapma oranı",
+        "Kök-hece ses tutarlılık skoru"
+      ],
+      "yorum_siniri": "Ünlü eş-oluşumu ile algısal benzerlik arasındaki ilişki, tek başına tarihsel köken veya anlam ortaklığı kanıtı sayılmaz.",
+      "motor_bayragi": "dogrudan_uyumlu",
+      "analiz_durumu": "kaynak_dogrulama_bekliyor",
+      "durum": "aktif"
+    }
+  ]
+}
