@@ -1,6 +1,8 @@
 import React, { useState } from "react";
+import testMatrisi2026 from "../data/ykosAcademicTestMatrix2026.json";
 
 export default function OkumaAnalizMotoru() {
+  const akademikTestKayitlari = (testMatrisi2026.records || []).filter((kayit) => kayit.hedef_modul === "Modul_1_Batch_NLP" && kayit.durum === "aktif");
   const [inputKok, setInputKok] = useState("");
   const [analizSonucu, setAnalizSonucu] = useState({
     kok: "YOL",
@@ -38,6 +40,9 @@ export default function OkumaAnalizMotoru() {
         <h2 style={{ color: "#ffd700", fontSize: "22px", margin: 0 }}>Okuma & Analiz Motoru</h2>
         <p style={{ color: "#aaa", fontSize: "13px", margin: "4px 0 0 0" }}>
           Anadolu kök-hece matrisi ve damga sürekliliği üzerinden analitik çözüme ulaşın.
+        </p>
+        <p style={{ color: "#d4b95f", fontSize: "12px", margin: "6px 0 0 0" }}>
+          Akademik test matrisi: {akademikTestKayitlari.length} aktif kayıt · Kaynak doğrulama bayrakları korunur.
         </p>
       </div>
 
