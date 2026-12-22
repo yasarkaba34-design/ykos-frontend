@@ -217,9 +217,10 @@ function dosyaIndir(icerik, ad, tip) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export default function YKOSKokHeceMotoru() {
+export default function YKOSKokHeceMotoru({ vision = null }) {
+  const visionInput = vision?.review_status === "human_reviewed" && typeof vision.label === "string" && /^[a-zçğıöşüâîû]+$/i.test(vision.label) && /[aeıioöuü]/i.test(vision.label) ? vision : null;
   const fromAtlas = new URLSearchParams(window.location.search).get("atlas") === "gor";
-  const [girdi, setGirdi] = useState(fromAtlas ? "gör" : "taş");
+  const [girdi, setGirdi] = useState(visionInput?.label || (fromAtlas ? "gör" : "taş"));
   const [kokTur, setKokTur] = useState(fromAtlas ? "FİİL" : "İSİM");
   const [maxKusak, setMaxKusak] = useState(2);
 
@@ -232,7 +233,7 @@ export default function YKOSKokHeceMotoru() {
 
   const jsonAktar = () => {
     const dugumler = analiz.dugumler.map(({ sonEk, ...dugum }) => ({ ...dugum, sonEk: sonEk?.id }));
-    const paket = { girdi, kokTur, maxKusak, heceler, analiz: { ...analiz, dugumler } };
+    const paket = { girdi, kokTur, maxKusak, heceler, analiz: { ...analiz, dugumler }, ...(visionInput && girdi === visionInput.label ? { vision_source: visionInput } : {}) };
     dosyaIndir(JSON.stringify(paket, null, 2), `ykos_${cekirdekKok}_uretim.json`, "application/json;charset=utf-8");
   };
 
@@ -296,6 +297,9 @@ export default function YKOSKokHeceMotoru() {
         <button type="button" disabled={analiz.dugumler.length < 2} onClick={csvAktar}>CSV indir</button>
       </div>
 
+      {visionInput && <div role="status" style={{ padding: 12, marginBottom: 16, border: "1px solid #5de0ff", borderRadius: 8, color: "#cbd5e1" }}>
+        Görsel çalışma kaydından insan onaylı girdi: <strong>{visionInput.label}</strong>. Künye: {visionInput.source?.catalog || "—"}. Bu aktarım kesin tarihî okuma veya dil kökeni hükmü değildir.
+      </div>}
       {/* Kontroller */}
       <div
         style={{

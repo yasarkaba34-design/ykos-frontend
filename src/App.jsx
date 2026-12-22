@@ -9,6 +9,7 @@ import {
   Link,
   Route,
   useNavigate,
+  useLocation,
   useParams,
   Navigate,
 } from "react-router-dom";
@@ -32,6 +33,7 @@ import Archive from "./pages/Archive";
 import VideoArchive from "./pages/VideoArchive";
 import YKOSAnalysisEngine from "./components/YKOSAnalysisEngine";
 import YKOSKokHeceMotoru from "./components/YKOSKokHeceMotoru";
+import YKOSGorselCozumleyici from "./components/YKOSGorselCozumleyici";
 import ProtoRoots3DMatrix from "./pages/ProtoRoots3DMatrix";
 import RootTestPage from "./pages/RootTestPage";
 
@@ -126,6 +128,11 @@ function AdminPanelWrapper() {
   return <AdminPanel onLogout={() => signOut(auth)} />;
 }
 
+function KokHeceWrapper() {
+  const location = useLocation();
+  return <YKOSKokHeceMotoru vision={location.state?.vision || null} />;
+}
+
 function App() {
   return (
     <Router>
@@ -177,6 +184,7 @@ function App() {
         />
         <Route path="/test" element={<RootTestPage />} />
         <Route path="/matrix-3d" element={<ProtoRoots3DMatrix onGoHome={() => window.location.assign("/")} />} />
+        <Route path="/gorsel-analiz" element={<YKOSGorselCozumleyici />} />
         <Route
           path="/kok-hece-motoru"
           element={
@@ -184,7 +192,7 @@ function App() {
               <div style={{ padding: "12px" }}>
                 <Link to="/analiz" style={{ color: "#f5d061" }}>Analiz sayfasına dön</Link>
               </div>
-              <YKOSKokHeceMotoru />
+              <KokHeceWrapper />
             </main>
           }
         />
@@ -222,7 +230,8 @@ function App() {
                 </button>
               </div>
               <div style={{ padding: "12px" }}>
-                <Link to="/kok-hece-motoru" style={{ color: "#f5d061" }}>Kök Hece ve Türev Motoru</Link>
+                <Link to="/kok-hece-motoru" style={{ color: "#f5d061", marginRight: "18px" }}>Kök Hece ve Türev Motoru</Link>
+                <Link to="/gorsel-analiz" style={{ color: "#5de0ff", fontWeight: 600 }}>Görsel Çözümleme (Deneysel)</Link>
               </div>
               <YKOSAnalysisEngine />
             </div>
