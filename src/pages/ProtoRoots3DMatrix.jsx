@@ -51,7 +51,7 @@ export default function ProtoRoots3DMatrix({ onGoHome = () => {} }) {
   const [keyboardIndex, setKeyboardIndex] = useState(0);
   const [touchStartX, setTouchStartX] = useState(null);
   const selected = records.find((record) => record.id === selectedId) || null;
-  const selectedCategory = selected ? getCategory(selected.label) : "—";
+  const selectedCategory = selected ? (selected.category || getCategory(selected.label)) : "—";
   const currentKeyboard = keyboardPages[keyboardIndex] || keyboardPages[0];
   const currentRecords = currentKeyboard?.records || [];
   const previousIndex = (keyboardIndex - 1 + keyboardPages.length) % keyboardPages.length;
@@ -134,8 +134,8 @@ export default function ProtoRoots3DMatrix({ onGoHome = () => {} }) {
                           setSelectedId(record.id);
                           setIsDetailOpen(true);
                         }}
-                        aria-label={`Kayıt ${record.id}: ${record.label}, prototip hece ${record.proto_hece}`}
-                        title={`${record.label} · ${record.proto_hece}`}
+                        aria-label={`Kayıt ${record.id}: ${record.label}, prototip hece ${record.proto_hece || 'henüz incelenmedi'}`}
+                        title={`${record.label} · ${record.proto_hece || 'henüz incelenmedi'}`}
                         style={{
                           minHeight: "48px",
                           padding: "4px",
@@ -151,7 +151,7 @@ export default function ProtoRoots3DMatrix({ onGoHome = () => {} }) {
                         }}
                       >
                         <span style={{ display: "block" }}>{record.label}</span>
-                        <span style={{ display: "block", marginTop: "3px", opacity: 0.8 }}>{record.proto_hece}</span>
+                        <span style={{ display: "block", marginTop: "3px", opacity: 0.8 }}>{record.proto_hece || '—'}</span>
                       </button>
                     );
                   })}
@@ -164,7 +164,9 @@ export default function ProtoRoots3DMatrix({ onGoHome = () => {} }) {
               <div style={{ color: "#94a3b8", fontSize: "0.78rem" }}>Seçili kayıt {selected ? `#${selected.id}` : ""}</div>
               <h2 style={{ margin: "8px 0", color: "#fbbf24", fontSize: "1.6rem" }}>{selected?.label || "Kayıt yok"}</h2>
               <dl style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "8px 12px", margin: 0, lineHeight: 1.45 }}>
-                <dt style={{ color: "#94a3b8" }}>Kategori</dt><dd style={{ margin: 0, color: "#86efac", fontWeight: 800 }}>{selectedCategory}</dd>\n                <dt style={{ color: "#94a3b8" }}>Kayıt durumu</dt><dd style={{ margin: 0 }}>Ön çalışma · doğrulanmamış aday</dd>\n                <dt style={{ color: "#94a3b8" }}>Prototip hece</dt><dd style={{ margin: 0, color: "#67e8f9", fontWeight: 800 }}>{selected?.proto_hece || "—"}</dd>
+                <dt style={{ color: "#94a3b8" }}>Kategori</dt><dd style={{ margin: 0, color: "#86efac", fontWeight: 800 }}>{selectedCategory}</dd>
+                <dt style={{ color: "#94a3b8" }}>Kayıt durumu</dt><dd style={{ margin: 0 }}>Ön çalışma · doğrulanmamış aday</dd>
+                <dt style={{ color: "#94a3b8" }}>Prototip hece</dt><dd style={{ margin: 0, color: "#67e8f9", fontWeight: 800 }}>{selected?.proto_hece || "—"}</dd>
                 <dt style={{ color: "#94a3b8" }}>Ritim</dt><dd style={{ margin: 0 }}>{selected?.ritim || "—"}</dd>
                 <dt style={{ color: "#94a3b8" }}>Semiyotik not</dt><dd style={{ margin: 0 }}>{selected?.semiyotik || "—"}</dd>
                 <dt style={{ color: "#94a3b8" }}>Coğrafi not</dt><dd style={{ margin: 0 }}>{selected?.geo || "—"}</dd>
